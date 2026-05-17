@@ -6,10 +6,10 @@ export default function App() {
       justifyContent: "center",
       alignItems: "center",
       fontSize: "24px",
-      background: "#0a0f0d",
+      background: "#111",
       color: "white"
     }}>
-      🌿 Nature Calm App (Demo Working Version)
+      🌿 Test App Working
     </div>
   );
 }
