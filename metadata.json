@@ -1,0 +1,6 @@
+{
+  "name": "Nature Calm",
+  "description": "A modern mental wellness app for relaxation, sleep, and focus using immersive nature sounds and guided breathing exercises.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

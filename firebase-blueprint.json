@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account information and preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "favoriteSounds": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Sound": {
+      "title": "Nature Sound",
+      "description": "Metadata for a nature sound track",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string", "enum": ["Rain", "Forest", "Ocean", "Wind", "Night", "Fire"] },
+        "audioUrl": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["id", "name", "category", "audioUrl"]
+    },
+    "Mix": {
+      "title": "Sound Mix",
+      "description": "A collection of sounds played together with specific volumes",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "layers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "soundId": { "type": "string" },
+              "volume": { "type": "number" }
+            }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "layers"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/sounds/{soundId}": {
+      "schema": "Sound",
+      "description": "Available nature sounds"
+    },
+    "/users/{userId}/mixes/{mixId}": {
+      "schema": "Mix",
+      "description": "User's saved sound combinations"
+    }
+  }
+}
